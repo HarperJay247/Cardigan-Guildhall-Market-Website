@@ -1,0 +1,935 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    color: white;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ff9900;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin-left: 20px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #ff0000;
+}
+
+.site-footer {
+    background-color: #222;
+    color: #ccc;
+    padding: 40px 5% 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-section h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #001aff;
+    display: inline-block;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+    .navbar ul {
+        margin-top: 10px;
+    }
+}
+
+
+.carousel {
+    width: 100%;
+    overflow-x: auto;
+    margin: 3em auto;
+    display: flex;
+    gap: 1em;
+    scroll-behavior: smooth;
+    anchor-name: --carousel;
+    scroll-snap-type: x mandatory;
+    scroll-marker-group: after;
+}
+
+.carousel::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: .5em;
+}
+
+.card::scroll-marker {
+    content: '';
+    height: 1em;
+    width: 1em;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.card::scroll-marker:target-current {
+    background-color: #001aff;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel::scroll-button(right), .carousel::scroll-button(left) {
+    content: '→' ;
+    border: none;
+    background-color: rgb(4, 0, 255);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: white;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    padding-bottom: .1em;
+    cursor: pointer;
+    position: fixed;
+    position-anchor: --carousel ;
+    position-area: right center;
+    translate: -50%;
+}
+
+.carousel::scroll-button(left) {
+    content: '←';
+    position-area: left center;
+    translate: 50%;
+}
+
+.carousel::scroll-button(right):disabled, .carousel::scroll-button(left):disabled {
+    opacity: 0.5;
+    cursor: auto;
+}
+
+.card {
+    scroll-snap-align: start;
+    flex: 0 0 20em;
+    aspect-ratio: 5 / 3;
+    height: 12em;
+    padding: 1em;
+    border-radius: .5em;
+    text-align: center;
+    align-content: center;
+}
+
+@media (max-width: 500px) {
+    .card {
+        flex: 0 0 100%;
+    }
+}
+
+
+.market-advertisement-section {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    padding: 60px 20px;
+    color: #333;
+}
+
+.market-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 45px;
+}
+
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+
+.market-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.market-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+
+.market-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.market-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.market-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #ff0000;
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+
+.market-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.market-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.4rem;
+    color: #2c3e50;
+}
+
+.market-schedule {
+    font-size: 0.95rem;
+    color: #e67e22;
+    margin-bottom: 12px;
+}
+
+.market-description {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+input {
+    background-color: white;
+    width: 70%;
+    margin-left: 12%;
+    font-size: 20px;
+    padding: 16px 16px;
+    border-radius: 10px;
+    border-color: black;
+    margin-bottom: 20px;
+}
+
+textarea {
+    background-color: white;
+    width: 70%;
+    margin-left: 12%;
+    font-size: 20px;
+    padding: 16px 16px;
+    border-radius: 10px;
+    border-color: black;
+    margin-bottom: 25px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+input:focus-within {
+    outline: none;
+    border-color: #5bd183;
+    border-width: 3px;
+}
+
+textarea:focus-within {
+    outline: none;
+    border-color: #5bd183;
+    border-width: 3px;
+}
+
+button {
+    background-color: #5bd183;
+    border-radius: 20px;
+    border-color: black;
+    font-size: 22px;
+    padding: 10px 18px;
+    text-align: center;
+    display: flex;
+    margin: auto;
+}
+
+button:hover {
+    opacity: 80%;
+    cursor: pointer;
+}
+
+
+.success-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.heading-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.heading-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.heading-section p {
+  color: #666;
+}
+
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.business-card {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.business-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.2s ease;
+}
+
+.business-card h3 {
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.tech-card .tag { background-color: #0284c7; }
+.ecom-card .tag { background-color: #059669; }
+.agency-card .tag { background-color: #d97706; }
+
+.quote {
+  font-style: italic;
+  line-height: 1.5;
+  color: #333;
+}
+
+.stat {
+  color: #4f46e5;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.owner {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 0;
+}
+
+
+.facilities-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.market-header {
+  text-align: center;
+  border-bottom: 3px solid #0284c7; 
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+}
+
+.market-header h2 {
+  font-size: 32px;
+  margin-bottom: 5px;
+  color: #111827;
+}
+
+.market-header p {
+  font-size: 18px;
+  color: #6b7280;
+  margin-top: 0;
+}
+
+.info-section {
+  background-color: #f9fafb; 
+  border: 1px solid #e5e7eb;   
+  border-radius: 8px;          
+  padding: 20px;
+  margin-bottom: 25px;         
+}
+
+.info-section h3 {
+  color: #0284c7;              
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.info-section ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.info-section li {
+  margin-bottom: 10px;         
+}
+
+.info-section li:last-child {
+  margin-bottom: 0;            
+}
+
+.info-section:hover {
+  border-color: #0284c7;
+  background-color: #f0f9ff;   
+  transition: 0.2s ease-in-out;
+}
+
+.directions-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.directions-intro {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.directions-intro h1 {
+    color: #1a365d; 
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.directions-intro p {
+    color: #4a5568;
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.directions-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.directions-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.transport-mode {
+    background-color: #f7fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid #2b6cb0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.transport-mode h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #2d3748;
+    font-size: 1.25rem;
+}
+
+.transport-mode p {
+    margin: 0;
+    line-height: 1.5;
+    color: #4a5568;
+}
+
+@media (max-width: 768px) {
+    .directions-content {
+        grid-template-columns: 1fr; 
+        gap: 2rem;
+    }
+    .directions-intro h1 {
+        font-size: 1.8rem;
+    }
+}
+
+.social-links-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+    padding: 2rem 1rem;
+    background-color: #f4f7f6; 
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    box-sizing: border-box;
+}
+
+.social-card {
+    background: #ffffff;
+    max-width: 480px;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.market-brand h2 {
+    color: #1a365d; 
+    font-size: 1.8rem;
+    margin: 0 0 0.75rem 0;
+}
+
+.market-brand .tagline {
+    color: #626d7d;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0 0 1.5rem 0;
+}
+
+.market-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.links-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.facebook {
+    background-color: #1877f2;
+    color: #ffffff;
+}
+
+.instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #ffffff;
+}
+
+.tripadvisor {
+    background-color: #34e0a1;
+    color: #000000;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 400px) {
+    .social-card {
+        padding: 1.5rem 1rem;
+    }
+}
+
+
+.floorplan-container {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+}
+
+.lang-checkbox {
+  display: none;
+}
+
+.lang-switch-container {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.lang-btn {
+  display: inline-block;
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  color: #333;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.lang-btn:hover {
+  background-color: #e0e0e0;
+  border-color: #999;
+}
+
+.content-cy,
+.lang-checkbox:checked + .lang-switch-container .text-cy {
+  display: none;
+}
+
+.content-en,
+.lang-checkbox:not(:checked) + .lang-switch-container .text-en {
+  display: block;
+}
+
+.lang-checkbox:checked ~ .floor-grid .content-en,
+.lang-checkbox:checked + .lang-switch-container .text-en {
+  display: none;
+}
+
+.lang-checkbox:checked ~ .floor-grid .content-cy,
+.lang-checkbox:checked + .lang-switch-container .text-cy {
+  display: block;
+}
+
+.floor-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.floor-section {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.floor-title {
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.floor-description {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.image-wrapper {
+  text-align: center;
+  background-color: #fafafa;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.floor-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) {
+  .floor-grid {
+    flex-direction: row;
+  }
+  .floor-section {
+    flex: 1;
+  }
+}
+
+
+.carpark-container {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+}
+
+.lang-checkbox {
+  display: none;
+}
+
+.lang-switch-container {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.lang-btn {
+  display: inline-block;
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  color: #333;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.lang-btn:hover {
+  background-color: #e0e0e0;
+  border-color: #999;
+}
+
+.content-cy,
+.lang-checkbox:checked + .lang-switch-container .text-cy {
+  display: none;
+}
+
+.content-en,
+.lang-checkbox:not(:checked) + .lang-switch-container .text-en {
+  display: block;
+}
+
+.lang-checkbox:checked ~ .carpark-grid .content-en,
+.lang-checkbox:checked + .lang-switch-container .text-en {
+  display: none;
+}
+
+.lang-checkbox:checked ~ .carpark-grid .content-cy,
+.lang-checkbox:checked + .lang-switch-container .text-cy {
+  display: block;
+}
+
+.carpark-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.info-section, .map-section {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.section-description {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.details-list {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.details-list li {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+.image-wrapper {
+  text-align: center;
+  background-color: #fafafa;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.carpark-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) {
+  .carpark-grid {
+    flex-direction: row;
+  }
+  .info-section {
+    flex: 1.2; 
+  }
+  .map-section {
+    flex: 1;
+  }
+}
