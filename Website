@@ -1,0 +1,1939 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+<svg width="800px" height="800px" viewBox="-19.04 0 75.804 75.804" xmlns="http://www.w3.org/2000/svg">
+  <g id="Group_65" data-name="Group 65" transform="translate(-831.568 -384.448)">
+    <path id="Path_57" data-name="Path 57" d="M833.068,460.252a1.5,1.5,0,0,1-1.061-2.561l33.557-33.56a2.53,2.53,0,0,0,0-3.564l-33.557-33.558a1.5,1.5,0,0,1,2.122-2.121l33.556,33.558a5.53,5.53,0,0,1,0,7.807l-33.557,33.56A1.5,1.5,0,0,1,833.068,460.252Z" fill="#0c2c67"/>
+  </g>
+</svg>
+function openMarketModal(title, details) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalBody').innerText = details;
+    document.getElementById('marketModal').style.display = 'flex';
+}
+
+function closeMarketModal() {
+    document.getElementById('marketModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById('marketModal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    color: white;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ff9900;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin-left: 20px;
+}
+
+.navbar ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #ff0000;
+}
+
+.site-footer {
+    background-color: #222;
+    color: #ccc;
+    padding: 40px 5% 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-section h3 {
+    color: #fff;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #001aff;
+    display: inline-block;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #444;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+    .navbar ul {
+        margin-top: 10px;
+    }
+}
+
+
+.carousel {
+    width: 100%;
+    overflow-x: auto;
+    margin: 3em auto;
+    display: flex;
+    gap: 1em;
+    scroll-behavior: smooth;
+    anchor-name: --carousel;
+    scroll-snap-type: x mandatory;
+    scroll-marker-group: after;
+}
+
+.carousel::scroll-marker-group {
+    display: flex;
+    justify-content: center;
+    gap: .5em;
+}
+
+.card::scroll-marker {
+    content: '';
+    height: 1em;
+    width: 1em;
+    background-color: white;
+    border-radius: 50%;
+}
+
+.card::scroll-marker:target-current {
+    background-color: #001aff;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel::scroll-button(right), .carousel::scroll-button(left) {
+    content: '→' ;
+    border: none;
+    background-color: rgb(4, 0, 255);
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: white;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    padding-bottom: .1em;
+    cursor: pointer;
+    position: fixed;
+    position-anchor: --carousel ;
+    position-area: right center;
+    translate: -50%;
+}
+
+.carousel::scroll-button(left) {
+    content: '←';
+    position-area: left center;
+    translate: 50%;
+}
+
+.carousel::scroll-button(right):disabled, .carousel::scroll-button(left):disabled {
+    opacity: 0.5;
+    cursor: auto;
+}
+
+.card {
+    scroll-snap-align: start;
+    flex: 0 0 20em;
+    aspect-ratio: 5 / 3;
+    height: 12em;
+    padding: 1em;
+    border-radius: .5em;
+    text-align: center;
+    align-content: center;
+}
+
+@media (max-width: 500px) {
+    .card {
+        flex: 0 0 100%;
+    }
+}
+
+
+.market-advertisement-section {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    padding: 60px 20px;
+    color: #333;
+}
+
+.market-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.section-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 45px;
+}
+
+
+.market-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+
+.market-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.market-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+
+.market-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.market-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.market-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: #ff0000;
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+
+.market-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.market-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.4rem;
+    color: #2c3e50;
+}
+
+.market-schedule {
+    font-size: 0.95rem;
+    color: #e67e22;
+    margin-bottom: 12px;
+}
+
+.market-description {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+input {
+    background-color: white;
+    width: 70%;
+    margin-left: 12%;
+    font-size: 20px;
+    padding: 16px 16px;
+    border-radius: 10px;
+    border-color: black;
+    margin-bottom: 20px;
+}
+
+textarea {
+    background-color: white;
+    width: 70%;
+    margin-left: 12%;
+    font-size: 20px;
+    padding: 16px 16px;
+    border-radius: 10px;
+    border-color: black;
+    margin-bottom: 25px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+input:focus-within {
+    outline: none;
+    border-color: #5bd183;
+    border-width: 3px;
+}
+
+textarea:focus-within {
+    outline: none;
+    border-color: #5bd183;
+    border-width: 3px;
+}
+
+button {
+    background-color: #5bd183;
+    border-radius: 20px;
+    border-color: black;
+    font-size: 22px;
+    padding: 10px 18px;
+    text-align: center;
+    display: flex;
+    margin: auto;
+}
+
+button:hover {
+    opacity: 80%;
+    cursor: pointer;
+}
+
+
+.success-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.heading-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.heading-section h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.heading-section p {
+  color: #666;
+}
+
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.business-card {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.business-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.2s ease;
+}
+
+.business-card h3 {
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.tech-card .tag { background-color: #0284c7; }
+.ecom-card .tag { background-color: #059669; }
+.agency-card .tag { background-color: #d97706; }
+
+.quote {
+  font-style: italic;
+  line-height: 1.5;
+  color: #333;
+}
+
+.stat {
+  color: #4f46e5;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+.owner {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 0;
+}
+
+
+.facilities-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333333;
+}
+
+.market-header {
+  text-align: center;
+  border-bottom: 3px solid #0284c7; 
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+}
+
+.market-header h2 {
+  font-size: 32px;
+  margin-bottom: 5px;
+  color: #111827;
+}
+
+.market-header p {
+  font-size: 18px;
+  color: #6b7280;
+  margin-top: 0;
+}
+
+.info-section {
+  background-color: #f9fafb; 
+  border: 1px solid #e5e7eb;   
+  border-radius: 8px;          
+  padding: 20px;
+  margin-bottom: 25px;         
+}
+
+.info-section h3 {
+  color: #0284c7;              
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.info-section ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.info-section li {
+  margin-bottom: 10px;         
+}
+
+.info-section li:last-child {
+  margin-bottom: 0;            
+}
+
+.info-section:hover {
+  border-color: #0284c7;
+  background-color: #f0f9ff;   
+  transition: 0.2s ease-in-out;
+}
+
+.directions-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.directions-intro {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.directions-intro h1 {
+    color: #1a365d; 
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.directions-intro p {
+    color: #4a5568;
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.directions-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.directions-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.transport-mode {
+    background-color: #f7fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid #2b6cb0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.transport-mode h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: #2d3748;
+    font-size: 1.25rem;
+}
+
+.transport-mode p {
+    margin: 0;
+    line-height: 1.5;
+    color: #4a5568;
+}
+
+@media (max-width: 768px) {
+    .directions-content {
+        grid-template-columns: 1fr; 
+        gap: 2rem;
+    }
+    .directions-intro h1 {
+        font-size: 1.8rem;
+    }
+}
+
+.social-links-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+    padding: 2rem 1rem;
+    background-color: #f4f7f6; 
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    box-sizing: border-box;
+}
+
+.social-card {
+    background: #ffffff;
+    max-width: 480px;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.market-brand h2 {
+    color: #1a365d; 
+    font-size: 1.8rem;
+    margin: 0 0 0.75rem 0;
+}
+
+.market-brand .tagline {
+    color: #626d7d;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0 0 1.5rem 0;
+}
+
+.market-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background-color: #ebf8ff;
+    color: #2b6cb0;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.links-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.facebook {
+    background-color: #1877f2;
+    color: #ffffff;
+}
+
+.instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #ffffff;
+}
+
+.tripadvisor {
+    background-color: #34e0a1;
+    color: #000000;
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 400px) {
+    .social-card {
+        padding: 1.5rem 1rem;
+    }
+}
+
+
+.floorplan-container {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+}
+
+.lang-checkbox {
+  display: none;
+}
+
+.lang-switch-container {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.lang-btn {
+  display: inline-block;
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  color: #333;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.lang-btn:hover {
+  background-color: #e0e0e0;
+  border-color: #999;
+}
+
+.content-cy,
+.lang-checkbox:checked + .lang-switch-container .text-cy {
+  display: none;
+}
+
+.content-en,
+.lang-checkbox:not(:checked) + .lang-switch-container .text-en {
+  display: block;
+}
+
+.lang-checkbox:checked ~ .floor-grid .content-en,
+.lang-checkbox:checked + .lang-switch-container .text-en {
+  display: none;
+}
+
+.lang-checkbox:checked ~ .floor-grid .content-cy,
+.lang-checkbox:checked + .lang-switch-container .text-cy {
+  display: block;
+}
+
+.floor-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.floor-section {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.floor-title {
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.floor-description {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.image-wrapper {
+  text-align: center;
+  background-color: #fafafa;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.floor-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) {
+  .floor-grid {
+    flex-direction: row;
+  }
+  .floor-section {
+    flex: 1;
+  }
+}
+
+
+.carpark-container {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #333;
+}
+
+.lang-checkbox {
+  display: none;
+}
+
+.lang-switch-container {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.lang-btn {
+  display: inline-block;
+  background-color: #f0f0f0;
+  border: 2px solid #ccc;
+  color: #333;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.lang-btn:hover {
+  background-color: #e0e0e0;
+  border-color: #999;
+}
+
+.content-cy,
+.lang-checkbox:checked + .lang-switch-container .text-cy {
+  display: none;
+}
+
+.content-en,
+.lang-checkbox:not(:checked) + .lang-switch-container .text-en {
+  display: block;
+}
+
+.lang-checkbox:checked ~ .carpark-grid .content-en,
+.lang-checkbox:checked + .lang-switch-container .text-en {
+  display: none;
+}
+
+.lang-checkbox:checked ~ .carpark-grid .content-cy,
+.lang-checkbox:checked + .lang-switch-container .text-cy {
+  display: block;
+}
+
+.carpark-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.info-section, .map-section {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 8px;
+}
+
+.section-description {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.details-list {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.details-list li {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+.image-wrapper {
+  text-align: center;
+  background-color: #fafafa;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.carpark-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+@media (min-width: 768px) {
+  .carpark-grid {
+    flex-direction: row;
+  }
+  .info-section {
+    flex: 1.2; 
+  }
+  .map-section {
+    flex: 1;
+  }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Current Vendors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="market-advertisement-section">
+    <div class="market-container">
+        <h2 class="section-title">Get to know our Vendors / Dewch I adnabod ein Marchnatwyr</h2>
+        <p class="section-subtitle">Discover local crafts, fresh produce, and unique treasures at our local market hall. /<br> Darganfyddwch grefftau lleol, cynnyrch ffres, a thrysorau unigryw yn eich neuadd farchnad leol.</p>
+        
+        <div class="market-grid">
+            <article class="market-card">
+                <div class="market-image">
+                    <img src="vendor_image_1.png" alt="Mister Meze">
+                    <span class="market-badge shadow-sm">A local taste of the middle east / Blas lleol o'r canol ddwyrain </span>
+                </div>
+                <div class="market-content">
+                    <h3>Mister Meze</h3>
+                    <p class="market-schedule"><strong>When / Pryd:</strong> 11.45am-4pm Tue-Sat /<br> 11:45yb-4yh Dydd Mawrth - Dydd Sadwrn</p>
+                    <p class="market-description">Join us at Mister Meze in the Cardigan Guildhall Market. Experience a taste sensation with our Vegetarian and Vegan Meze Boxes, and our hand crafted Mocktails. Take-Away but seating also available. / <br> Ymunwch â ni yn Mister Meze ym Marchnad Neuadd y Dref, Aberteifi. Dewch i flasu bwydach blasus gyda'n 'Meze Boxes' a'n Moctels wedi'u gwneud â llaw. Gallwch fwyta i ffwrdd ond mae seddi ar gael hefyd.</p>
+                </div>
+            </article>
+
+            <article class="market-card">
+                <div class="market-image">
+                    <img src="vendor_image_2.png" alt="Under The Laurel">
+                    <span class="market-badge">Handmade Gifts / Anrhegion wedi'u wneud â llaw </span>
+                </div>
+                <div class="market-content">
+                    <h3>Under the Laurel</h3>
+                    <p class="market-schedule"><strong>When / Pryd:</strong> Mon- Sat, 9 AM - 5 PM / <br> 9yb-5yh Dydd Llun - Dydd Sadwrn </p>
+                    <p class="market-description">🌿 Handmade Jewellery 🌿<br>🍄 Inspired by Nature 🍄<br>✨One of a Kind Pieces✨<br>🌷Gifts 🌷<br>🌜Cards & Artwork🌛<br>🐶 Pet Products 🐶<br>🏴󠁧󠁢󠁷󠁬󠁳󠁿Visit me in person - Lower floor of Cardigan Guildhall Market🏴󠁧󠁢󠁷󠁬󠁳󠁿 /<br><br> 🌿 Gemwaith Llaw 🌿<br>🍄 Wedi'i Ysbrydoli gan Natur 🍄<br>✨Darnau Unigryw✨<br>🌷Anrhegion 🌷<br>🌜Cardiau a Gwaith Celf🌛<br>🐶 Cynhyrchion Anifeiliaid Anwes 🐶<br>🏴󠁧󠁢󠁷󠁬󠁳󠁿Ymwelwch â mi yn bersonol - Llawr isaf Marchnad Neuadd y Dref Aberteifi🏴󠁧󠁢󠁷󠁬󠁳󠁿</p>
+            </article>
+
+            <article class="market-card">
+                <div class="market-image">
+                    <img src="vendor_image_3.jpg" alt="Toby Stitches">
+                    <span class="market-badge">Handmade Crafts / Crefftau wedi'u wneud â llaw</span>
+                </div>
+                <div class="market-content">
+                    <h3>Toby Stitches</h3>
+                    <p class="market-schedule"><strong>When / Pryd:</strong> 9am-5pm Mon - Sat/ <br> 9yb-5yh Dydd Llun - Dydd Sadwrn </p>
+                    <p class="market-description">Suppliers of wool, haberdashery, socks, embroidery goods, ribbon, buttons and lots, lots more. Mail order available. / <br> Cyflenwyr gwlân, nwyddau gwnïo, sanau, nwyddau brodwaith, rhuban, botymau a llawer, llawer mwy. Archeb bost ar gael.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+
+<br><br><p>Are you looking to become a vendor here at the Cardigan Guildhall Market? Click the links below to read of the success stories and to make an enquiry about how you could start here with us / <br><br> Ydych chi'n edrych i fod yn farchnatwr yma ym Marchnad Neuadd y Dref, Aberteifi? Cliciwch y cysylltiadau isod i ddarllen am y straeon llwyddiant ac i wneud ymholiad ynghylch sut y gallech chi ddechrau yma gyda ni. </p><br>
+
+<a href="vendors_new.html">
+    <button style="font-size: 15px; background-color: grey; color: lightblue; border-radius: 20px;">Success Stories / Straeon Llwyddiant</button>    
+</a>
+<br>
+<a href="contact_enquiry.html">
+    <button style="font-size: 15px; background-color: grey; color: lightblue; border-radius: 20px;">Enquiry Form / Ffurflen Ymholiad</button>
+</a>
+<br>
+<a href="floor_map.html">
+    <button style="font-size: 15px; background-color: grey; color: lightblue; border-radius: 20px;">Floor Maps / Mapiau'r Adeilad</button>
+</a>
+
+</main>
+
+<br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad</a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Success Stories </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+       <div class="success-container">
+    
+    <div class="heading-section">
+      <h2>Success Stories / Straeon Llwyddiant</h2>
+      <p>See how three different businesses grew using our platform.</p>
+    </div>
+
+    <div class="business-grid">
+      
+      <div class="business-card tech-card">
+        <h3>Crwst</h3>
+        <p class="tag">Local Bakery and Cafe / Becws a Caffi Lleol</p>
+        <p class="quote">"The offsite bakery is the heart of their operation, supplying not only the cafe but also local and independent shops across west Wales. Crwst has expanded with a second venue at Poppit Sands, focusing more on take-out with limited indoor seating—think cheesy toasties, hot sausage rolls and brioche doughnuts to enjoy on the beautiful beach of Poppit Sands"</p>
+        <br>
+        <p class="owner">- Catrin Parry, Owner/Perchennog <br><br> - Osian Jones Owner, Chef and Baker / Perchennog, Cogydd a Phobydd</p>
+      </div>
+
+      <div class="business-card ecom-card">
+        <h3>U Melt Me</h3>
+        <p class="tag">Small Gifts and Wax Melts / Anrhegion Fach a Chodennau Cwyr</p>
+        <p class="quote">"...specializing in luxury handmade home fragrance products such as wax melts, reed diffusers, candles, and car diffusers. Crafted locally in West Wales, this shop offers unique, artisanal gifts in a warm and inviting atmosphere, making it a must-visit for those seeking distinctive souvenirs or thoughtful presents."</p>
+        <br>
+        <p class="owner">- Becky Oldfield, Owner / Perchennog</p>
+      </div>
+
+      <div class="business-card agency-card">
+        <h3>Cardigan Bay Brownies</h3>
+        <p class="tag">Homemade Cakes and Bread</p>
+        <p class="quote">"With everything that’s going on in the world it might seem crazy to a lot of you, but I cannot tell you how amazing it is to be opening a second shop in Newcastle Emlyn"</p>
+        <br>
+        <p class="owner">- Nerys Evans, Owner / Perchennog</p>
+      </div>
+
+    </div>
+  </div>
+
+  <br><br><p>Are you looking to become a vendor here at the Cardigan Guildhall Market? Click the links below to read of the success stories and to make an enquiry about how you could start here with us / <br><br> Ydych chi'n edrych i fod yn farchnatwr yma ym Marchnad Neuadd y Dref, Aberteifi? Cliciwch y cysylltiadau isod i ddarllen am y straeon llwyddiant ac i wneud ymholiad ynghylch sut y gallech chi ddechrau yma gyda ni. </p><br>
+
+<a href="vendors_new.html">
+    <button style="font-size: 15px; background-color: grey; color: lightblue; border-radius: 20px;">Success Stories / Straeon Llwyddiant</button>    
+</a>
+<br>
+<a href="contact_enquiry.html">
+    <button style="font-size: 15px; background-color: grey; color: lightblue; border-radius: 20px;">Enquiry Form / Ffurflen Ymholiad</button>
+</a>
+    </main>
+
+    <br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Car Park</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="carpark-container">
+  
+  <input type="checkbox" id="carpark-lang-toggle" class="lang-checkbox">
+  
+  <div class="lang-switch-container">
+    <label for="carpark-lang-toggle" class="lang-btn">
+      <span class="text-en">Cymraeg</span>
+      <span class="text-cy">English</span>
+    </label>
+  </div>
+
+  <div class="carpark-grid">
+    
+    <section class="info-section">
+      <div class="content-en">
+        <h2 class="section-title">Car Park Information</h2>
+        <p class="section-description">The main car park is located directly behind the building. Please review the details below:</p>
+        <ul class="details-list">
+          <li><strong>Accessible Parking:</strong> Designated spaces are located closest to the rear entrance.</li>
+          <li><strong>EV Charging:</strong> Electric vehicle charging points are available on a first-come, first-served basis.</li>
+          <li><strong>Drop-off Zone:</strong> A temporary loading and drop-off bay is located right by the doors.</li>
+        </ul>
+      </div>
+      
+      <div class="content-cy">
+        <h2 class="section-title">Gwybodaeth am y Maes Parcio</h2>
+        <p class="section-description">Mae'r prif faes parcio wedi'i leoli yn union y tu ôl i'r adeilad. Adolygwch y manylion isod:</p>
+        <ul class="details-list">
+          <li><strong>Parcio Hygyrch:</strong> Mae mannau pwrpasol wedi'u lleoli agosaf at y fynedfa gefn.</li>
+          <li><strong>Gwefru Cerbydau Trydan:</strong> Mae pwyntiau gwefru cerbydau trydan ar gael ar sail cyntaf i'r felin.</li>
+          <li><strong>Parth Gollwng:</strong> Mae bae llwytho a gollwng dros dro wedi'i leoli wrth ymyl y drysau.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="map-section">
+      <div class="image-wrapper">
+        <img src="carpark image.jpg" alt="Car park" class="carpark-image">
+      </div>
+    </section>
+
+  </div>
+</div>
+        <p>Up to 2 hours / Hyd at 2 awr: £4.00<br>
+            <br>Up to 4 hours / Hyd at 4 awr: £5.00<br>
+            <br>Up to 24 hours / Hyd at 24 awr: £7.00
+        </p>
+    </main>
+
+    <br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Directions</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="directions-container">
+    <section class="directions-intro">
+        <h1>Visiting Cardigan Guildhall Market</h1>
+        <p>Located in the heart of Cardigan, the historic Guildhall Market is easily accessible by foot, car, or public transport. Find us at: <strong>Guildhall, High St, Cardigan SA43 1JL</strong></p>
+    </section>
+
+    <div class="directions-content">
+        <section class="directions-guide">
+            <div class="transport-mode">
+                <h3>🚗 By Car & Parking / Wrth Gar neu Gyrru</h3>
+                <p>Follow the A487 or A478 into Cardigan town centre. The closest parking is at the <strong>Fairfield Car Park</strong> (SA43 1DP) or <strong>Quay Street Car Park</strong>, both just a short 2-3 minute walk from the market. <br>/<br> Dilynwch yr A487 neu'r A478 i ganol tref Aberteifi. Y lle parcio agosaf yw ym Maes Parcio <strong>Fairfield</strong> (SA43 1DP) neu <strong>Maes Parcio Stryd y Cei</strong>, y ddau dim ond 2-3 munud o gerdded i'r farchnad.</p>
+            </div>
+
+            <div class="transport-mode">
+                <h3>🚌 By Bus / Wrth Fws</h3>
+                <p>Regular bus services (including the T5) stop at Finch Square or the Finch Square Medical Centre, which is roughly a 4-minute walk to the High Street entrance.<br>/<br>Mae gwasanaethau bysiau rheolaidd (gan gynnwys y T5) yn stopio yn Finch Square neu Ganolfan Feddygol Finch Square, sydd tua 4 munud o gerdded i fynedfa'r Stryd Fawr.</p>
+            </div>
+
+            <div class="transport-mode">
+                <h3>🚶 On Foot / Ar Droed</h3>
+                <p>The market has dual entrances. You can enter via the main historic archway right on the <strong>High Street</strong>, or via the lower entrance on <strong>Green Street</strong> near the library. <br>/<br> Mae gan y farchnad ddwy fynedfa. Gallwch fynd i mewn drwy'r prif borth bwa hanesyddol ar y Stryd Fawr, neu drwy'r fynedfa isaf ar Stryd Green ger y llyfrgell.</p>
+            </div>
+        </section>
+    </div>       
+    </main>
+
+    <br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Enquiries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <br>
+
+<main>
+
+        <h2><p>Have an enquiry? Curious to know more? Submit an enquiry form below and our team get back in touch with you as soon as possible / <br><br> Oes gennych ymholiad i ofyn? Odych chi eisiau gwybod rhagor amdanom? Llenwch allan y ffurflen ymholiad isod a bydd ein tîm yn cysylltu â chi cyn gynted â phosibl</p></h2>
+
+    <form action="https://formspree.io/f/mpqndpqv" method="POST"></form>
+
+        <br><br>
+        <input type="text" name="first / cyntaf" placeholder="First Name / Enw Cyntaf" autocomplete="off" required>
+        <br><br>
+        <input type="text" name="last / diwethaf" placeholder="Last Name / Enw Diwethaf" autocomplete="off" required>
+        <br><br>
+        <input type="email" name="email / ebost" placeholder="Email Address / Cyfeiriad Ebost" autocomplete="off" required>
+        <br><br>
+        <textarea rows="5" cols="60" name="Enquiry / Ymholiad" placeholder="Enter text / Mewnosodwch testun" autocomplete="off" required></textarea>
+        <br><br>
+        <button type="submit">Submit / Danfon</button>
+    
+    </form>
+    
+</main>
+
+    <br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Social Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="social-links-container">
+    <div class="social-card">
+        <header class="market-brand">
+            <div class="brand-logo">🏛️</div>
+            <h2>Cardigan Guildhall Market</h2>
+        </header>
+
+        <section class="market-highlights">
+            <span class="badge">Local Produce</span>
+            <span class="badge">Handmade Crafts</span>
+            <span class="badge">Cafe & Bakes</span>
+        </section>
+        <p>Discover fresh local food, unique handmade crafts, and great coffee all under one historic roof. Stop by Cardigan Guildhall Market to shop small and experience the best of our town! <br>/<br> Darganfyddwch fwyd lleol ffres, crefftau unigryw wedi'u gwneud â llaw, a choffi gwych i gyd o dan un to hanesyddol. Galwch heibio i Farchnad Neuadd y Dref Aberteifi i siopa'n fach a phrofi'r gorau o'n tref!</p>
+
+        <br>
+
+        <nav class="links-navigation">
+            <a href="https://www.facebook.com/CardiganGuildhallMarket/?locale=en_GB" target="_blank" rel="noopener" class="social-btn facebook">
+                <span class="icon">📘</span> Follow us on Facebook <br>/<br> Dilynwch ni ar Facebook
+            </a>
+            <a href="https://www.instagram.com/explore/locations/969269630/cardigan-guildhall-market/" target="_blank" rel="noopener" class="social-btn instagram">
+                <span class="icon">📸</span> Catch our latest on Instagram<br>/<br>Daliwch y diweddaraf ar Instagram
+            </a>
+            <a href="https://www.tripadvisor.co.uk/Attraction_Review-g316011-d15685342-Reviews-Cardigan_Guildhall_Market-Cardigan_Ceredigion_Wales.html" target="_blank" rel="noopener" class="social-btn tripadvisor">
+                <span class="icon">🦉</span> Review us on TripAdvisor<br>/<br>Adolygwch ni ar TripAdvisor
+            </a>
+        </nav> 
+    </main>
+
+    <br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Facilities</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="facilities-container">
+    
+    <div class="market-header">
+      <h2>Cardigan Guildhall Market</h2>
+      <p>Facilities & Accessibility Information</p>
+    </div>
+
+    <div class="info-section">
+      <h3>1. Getting Inside (Entrances)</h3>
+      <p>The historic Guildhall Market has two main ways to get inside:</p>
+      <ul>
+        <li><strong>Main Front Entrance:</strong> Located on High Street. This entrance has a set of traditional stone steps leading into the lower market.</li>
+        <li><strong>Step-Free Entrance:</strong> Located at the side/rear of the building near the courtyard. This entrance has a gentle ramp, making it fully accessible for wheelchairs, mobility scooters, and prams.</li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h3>2. Lifts & Getting Around</h3>
+      <p>The market is split over two levels (Lower Market and Upper Gallery). Here is how you can move between them:</p>
+      <ul>
+        <li><strong>The Passenger Lift:</strong> There is a modern lift located near the center of the market. It is large enough for motorized wheelchairs and has easy-to-reach buttons.</li>
+        <li><strong>Stairs:</strong> A wide, central wooden staircase connects the two floors if you prefer not to use the lift.</li>
+        <li><strong>Aisles:</strong> The walkways between market stalls are kept clear and are wide enough for easy navigation.</li>
+      </ul>
+    </div>
+
+    <div class="info-section">
+      <h3>3. Staff Assistance & Facilities</h3>
+      <p>We want everyone to have a comfortable visit. If you need extra help, please look out for our team:</p>
+      <ul>
+        <li><strong>Market Staff:</strong> Duty staff wear high-visibility badges and are happy to help open heavy doors or guide you to specific stalls.</li>
+        <li><strong>Accessible Toilets:</strong> Located on the ground floor near the step-free entrance. They operate with a standard RADAR key (staff can lend you one if you forget yours).</li>
+        <li><strong>Guide Dogs:</strong> Fully trained guide dogs and assistance animals are very welcome inside all areas of the market.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <p>Click below to read about our car park (behind the market) / Gwasgwch isod i gael wybodaeth am ein maes parcio (tu ôl i'r farchnad) </p><br>
+
+  <a href="car_park.html">
+    <button style="font-size: 15px; background-color: grey; color: lightblue; border-radius: 20px;">Car Park / Maes Parcio</button>
+</a>
+
+    </main>
+
+    <br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Floor Map</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="floorplan-container">
+  
+  <input type="checkbox" id="lang-toggle-checkbox" class="lang-checkbox">
+  
+  <div class="lang-switch-container">
+    <label for="lang-toggle-checkbox" class="lang-btn">
+      <span class="text-en">Cymraeg</span>
+      <span class="text-cy">English</span>
+    </label>
+  </div>
+
+  <div class="floor-grid">
+    
+    <section class="floor-section">
+      <div class="content-en">
+        <h2 class="floor-title">Lower Floor Layout</h2>
+        <p class="floor-description">View the layout for the ground level, including main entrances more of our vendors and accessible facilities.</p>
+      </div>
+      <div class="content-cy">
+        <h2 class="floor-title">Cynllun y Llawr Isaf</h2>
+        <p class="floor-description">Dyma cynllun y llawr gwaelod, gan gynnwys y prif fynedfeydd, fwy o'n marchnatwyr a chyfleusterau hygyrch.</p>
+      </div>
+      
+      <div class="image-wrapper">
+        <img src="Lower floor map.png" alt="Floor plan layout" class="floor-image">
+      </div>
+    </section>
+
+    <section class="floor-section">
+      <div class="content-en">
+        <h2 class="floor-title">Upper Floor Layout</h2>
+        <p class="floor-description">View the layout for the top level, featuring our vendors, stairs and the main reception.</p>
+      </div>
+      <div class="content-cy">
+        <h2 class="floor-title">Cynllun y Llawr Uchaf</h2>
+        <p class="floor-description">Dyma cynllun y llawr uchaf, sy'n cynnwys ein marchnatwyr, grisiau, a'r prif fynedfa.</p>
+      </div>
+      
+      <div class="image-wrapper">
+        <img src="Upper Floor Map.png" alt="Floor plan layout" class="floor-image">
+      </div>
+    </section>
+
+  </div>
+</div>
+    </main>
+
+    <br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer> 
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | History</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <br><div class="carousel">
+        <div class="card"><h3>1860</h3><img src="carousel_image_1.jpg"></div>
+        <div class="card"><h3>1871</h3><img src="carousel_image_2.jpg"></div>
+        <div class="card"><h3>1892</h3><img src="carousel_image_3.jpg"></div>
+        <div class="card"><h3>1950</h3><img src="carousel_image_4.jpg"></div>
+        <div class="card"><h3>1961</h3><img src="carousel_image_5.jpg"></div>
+        <div class="card"><h3>1974</h3><img src="carousel_image_6.jpg"></div>
+        <div class="card"><h3>1994</h3><img src="carousel_image_7.jpg"></div>
+        <div class="card"><h3>1995</h3><img src="carousel_image_8.jpg"></div>
+    </div><br>
+
+    <h2>1860:</h2><p><br>The Guildhall was officially opened, housing the local indoor market, corn exchange, grammar school, and council chambers. / <br><br> Agorwyd Neuadd y Ddinas yn swyddogol, yn gartref i'r farchnad dan do leol, y gyfnewidfa ŷd, yr ysgol ramadeg, a siambrau'r cyngor.</p><br>
+    <h2>1871:</h2><p><br>A Russian cannon—captured at the Battle of Balaclava in the Crimean War—was installed in front of the building. /<br><br> Gosodwyd canon Rwsiaidd—a gipiwyd ym Mrwydr Balaclava yn Rhyfel y Crimea—o flaen yr adeilad.</p><br>
+    <h2>1892:</h2><p><br>The iconic clock tower, gifted by then-mayor David Davies, was completed. /<br><br>Cwblhawyd y tŵr cloc eiconig, a roddwyd gan y maer ar y pryd David Davies.</p><br>
+    <h2>1950:</h2><p><br>A public library was officially opened in the former corn exchange. /<br><br> Agorwyd llyfrgell gyhoeddus yn swyddogol yn yr hen gyfnewidfa ŷd.</p><br>
+    <h2>1961:</h2><p><br>The building was granted listed status, saving it from proposed 20th-century demolition plans. / <br><br>Rhoddwyd statws rhestredig i'r adeilad, gan ei achub rhag cynlluniau dymchwel arfaethedig yr 20fed ganrif. </p><br>
+    <h2>1974:</h2><p><br>Ceased to be a seat of local government following the formation of the Ceredigion District Council. /<br><br>Peidiodd â bod yn ganolfan llywodraeth leol yn dilyn ffurfio Cyngor Rhanbarth Ceredigion. </p><br>
+    <h2>1994:</h2><p><br>The public library relocated, allowing the lower floor to be converted into an art gallery. / <br><br>Symudodd y llyfrgell gyhoeddus, gan ganiatáu i'r llawr isaf gael ei drawsnewid yn oriel gelf.</p><br>
+    <h2>1995:</h2><p><br> Major restoration work began to strip back 20th-century alterations and expose the Upper Market's original structure. / <br><br> Dechreuwyd gwaith adfer mawr i gael gwared ar newidiadau o'r 20fed ganrif a datgelu strwythur gwreiddiol y Farchnad Uchaf.</p><br><br>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardigan Guildhall Market | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">Cardigan Guildhall Market<span></span>/ Marchnad Neuadd y Dref, Aberteifi</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="history.html">History</a></li>
+                <li><a href="vendors_current.html">Vendors</a></li>
+                <li><a href="facilities_access.html">Facilities</a></li>
+                <li><a href="contact_directions.html">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        
+        
+        <section id="hero">
+            <div class="container">
+                <div class="info"></div>
+                <br><img src="https://www.cardigan-bay.com/cbay/wp-content/uploads/cardigan-guild-hall-1.jpg" style="height: 35%; width: 50%"> 
+                <h1>Welcome to the Cardigan Guildhall Market! / Croeso i Farchnad Neuadd Dref, Aberteifi!</h1>
+                <h2><br>We hope you enjoy your digital visit to our market / Rydym yn gobeithio byddwch yn mwynhau eich ymweliad digidol i'n marchnad ni</h2>
+                <p><br>A very warm welcome to the historic Cardigan Guildhall Market, the heart of our local community.
+                    <br>Feel free to browse our diverse selection of independent traders and find the very best of Ceredigion.
+                    <br>We trust you will enjoy your stay and appreciate the unique charm of our traditional market hall. / <br>
+                    <br>Croeso cynnes i farchnad hanesyddol Neuadd y Dref Aberteifi, calon ein cymuned leol.
+                    <br>Mae croeso i chi bori ein detholiad amrywiol o fasnachwyr annibynnol a dod o hyd i'r gorau o Geredigion.
+                    <br>Rydym yn gobeithio y byddwch yn mwynhau eich arhosiad ac yn gwerthfawrogi swyn unigryw ein neuadd farchnad draddodiadol.
+                </p>
+                <br><a href="history.html">Click here to learn more about our history! / Gwasgwch yma i ddysgu fwy am ein hanes!</a>
+            </div>
+        </section>
+
+    </main>
+    <br><footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section sitemap">
+                <h3>Site Map / Map o'r Wefan</h3>
+                <ul>
+                    <li><a href="index.html">Home / Cartref</a></li>
+                    <li><a href="history.html">History / Hanes</a></li>                    
+                    <li><a href="vendors_current.html">Vendors / Marchnatwyr</a></li>
+                    <li><a href="vendors_new.html">New Vendors / Marchnatwyr Newydd</a></li>
+                    <li><a href="floor_map.html">Floor Maps / Mapiau'r Adeilad </a></li>
+                    <li><a href="facilities_access.html">Facilities / Cyfleusterau</a></li>                    
+                    <li><a href="car_park.html">Car Park / Maes Parcio</a></li>
+                    <li><a href="contact_directions.html">Directions / Cyfarwyddiadau</a></li>
+                    <li><a href="contact_socials.html">Email and Socials / Ebost a Chysylltiadau Cyfryngau Cymdeithasol</a></li>
+                    <li><a href="contact_enquiry.html">Enquiry Form / Ffurflen Ymholiad</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h3>Visit Us / Ymwelwch â Ni</h3>
+                <p>Pendre<br>Cardigan SA43 1JL</p>
+                <p>Email / Ebost: jbl@menter-aberteifi.com / Rhian@menter-aberteifi.co.uk</p>
+            </div>
+
+            <div class="footer-section map">
+                <h3>Our Location / Ein Lleoliad </h3>
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2451.7683221420025!2d-4.661363399999991!3d52.08394719999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486f2fccacca98d3%3A0x4c9034dfbe00afcc!2sCardigan%20Guildhall%20Market!5e0!3m2!1sen!2suk!4v1778665122154!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"> 
+                    width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Cardigan Guildhall Market / Marchnad Neuadd Dref, Aberteifi. All rights reserved.
+        </div>
+    </footer>  
+</body>
+</html>
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+<svg width="800px" height="800px" viewBox="-19.04 0 75.803 75.803" xmlns="http://www.w3.org/2000/svg">
+  <g id="Group_64" data-name="Group 64" transform="translate(-624.082 -383.588)">
+    <path id="Path_56" data-name="Path 56" d="M660.313,383.588a1.5,1.5,0,0,1,1.06,2.561l-33.556,33.56a2.528,2.528,0,0,0,0,3.564l33.556,33.558a1.5,1.5,0,0,1-2.121,2.121L625.7,425.394a5.527,5.527,0,0,1,0-7.807l33.556-33.559A1.5,1.5,0,0,1,660.313,383.588Z" fill="#0c2c67"/>
+  </g>
+</svg>
